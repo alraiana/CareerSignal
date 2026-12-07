@@ -77,3 +77,14 @@ CREATE TABLE IF NOT EXISTS task_ai_usage (
   PRIMARY KEY (onet_code, task_id),
   CONSTRAINT fk_usage_task FOREIGN KEY (onet_code, task_id) REFERENCES task (onet_code, task_id)
 );
+
+-- Rejection records 
+CREATE TABLE IF NOT EXISTS rejected_record (
+  reject_id   BIGINT AUTO_INCREMENT PRIMARY KEY,
+  source      VARCHAR(30)  NOT NULL,
+  table_name  VARCHAR(50)  NOT NULL,
+  reason      VARCHAR(80)  NOT NULL,
+  row_key     VARCHAR(255) NOT NULL,
+  detail      VARCHAR(255) NULL,
+  rejected_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_reject_reason (table_name, reason);
