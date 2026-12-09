@@ -68,6 +68,17 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      - name: Fill task definition placeholders
+        run: |
+          sed -i \
+            -e "s|<RDS_ENDPOINT>|${{ vars.RDS_ENDPOINT }}|g" \
+            -e "s|<RDS_SECRET_ARN>|${{ vars.RDS_SECRET_ARN }}|g" \
+            -e "s|<NEO4J_SECRET_ARN>|${{ vars.NEO4J_SECRET_ARN }}|g" \
+            infra/task-definition.json
+          if grep -n "<[A-Z_]*>" infra/task-definition.json; then
+            echo "Unfilled placeholder in task definition"
+            exit 1
+          fi
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
