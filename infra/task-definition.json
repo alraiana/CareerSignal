@@ -56,7 +56,7 @@
         },
         {
           "name": "NEO4J_DATABASE",
-          "value": "neo4j"
+          "value": "5ccd620c"
         }
       ],
       "secrets": [
