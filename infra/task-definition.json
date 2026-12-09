@@ -48,7 +48,7 @@
         },
         {
           "name": "DB_NAME",
-          "value": "careersignal"
+          "value": "careersignal-db"
         },
         {
           "name": "DB_USER",
