@@ -1,9 +1,11 @@
 {
   "family": "careersignal-app",
   "networkMode": "awsvpc",
-  "requiresCompatibilities": ["FARGATE"],
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
   "cpu": "256",
-  "memory": "512",
+  "memory": "1024",
   "executionRoleArn": "arn:aws:iam::428192323305:role/ecsTaskExecutionRole",
   "taskRoleArn": "arn:aws:iam::428192323305:role/careersignal-task-role",
   "containerDefinitions": [
@@ -11,7 +13,12 @@
       "name": "careersignal-app",
       "image": "placeholder",
       "essential": true,
-      "portMappings": [{ "containerPort": 8501, "protocol": "tcp" }],
+      "portMappings": [
+        {
+          "containerPort": 8501,
+          "protocol": "tcp"
+        }
+      ],
       "healthCheck": {
         "command": [
           "CMD-SHELL",
@@ -29,7 +36,47 @@
           "awslogs-region": "us-east-2",
           "awslogs-stream-prefix": "app"
         }
-      }
+      },
+      "environment": [
+        {
+          "name": "DB_HOST",
+          "value": "<RDS_ENDPOINT>"
+        },
+        {
+          "name": "DB_PORT",
+          "value": "3306"
+        },
+        {
+          "name": "DB_NAME",
+          "value": "careersignal"
+        },
+        {
+          "name": "DB_USER",
+          "value": "admin"
+        },
+        {
+          "name": "NEO4J_DATABASE",
+          "value": "neo4j"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "DB_PASSWORD",
+          "valueFrom": "<RDS_SECRET_ARN>:password::"
+        },
+        {
+          "name": "NEO4J_URI",
+          "valueFrom": "<NEO4J_SECRET_ARN>:uri::"
+        },
+        {
+          "name": "NEO4J_USER",
+          "valueFrom": "<NEO4J_SECRET_ARN>:user::"
+        },
+        {
+          "name": "NEO4J_PASSWORD",
+          "valueFrom": "<NEO4J_SECRET_ARN>:password::"
+        }
+      ]
     }
   ]
 }
